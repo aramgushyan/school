@@ -1,0 +1,17 @@
+services:
+  school-db:
+    image: postgres:16
+    container_name: school-db
+    restart: unless-stopped
+    shm_size: 128mb
+    environment:
+      POSTGRES_DB: school_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+    ports:
+      - "5434:5432"
+    volumes:
+      - school_db_data:/var/lib/postgresql/data
+
+volumes:
+  school_db_data:
