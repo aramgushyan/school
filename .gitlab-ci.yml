@@ -1,7 +1,8 @@
-stages:     
+stages:
   - build
   - test
   - deploy
+
 build:
   stage: build
   image: gradle:8.3-jdk-21
@@ -11,6 +12,8 @@ build:
     paths:
       - build/libs/*.jar
     expire_in: 1 hour
+  tags:
+    - java 
 
 test:
   stage: test
@@ -21,14 +24,13 @@ test:
     when: always
     reports:
       junit: build/test-results/test/**/TEST-*.xml
+  tags:
+    - java
+
 deploy:
   stage: deploy
   script:
     - mkdir -p C:/deploy
     - copy build/libs/*.jar C:/deploy/
-  artifacts:
-    paths:
-      - build/libs/*.jar
-    expire_in: 1 week
   tags:
     - java
