@@ -30,6 +30,6 @@ test:
 deploy:
   stage: deploy
   script:
-    - cp build/libs/*.jar /deploy/
+    - cp build/libs/*.jar /deploy/backend/
   tags:
     - java
