@@ -30,7 +30,6 @@ test:
 deploy:
   stage: deploy
   script:
-    - mkdir -p C:/deploy
-    - copy build/libs/*.jar C:/deploy/
+    - cp build/libs/*.jar /deploy/
   tags:
     - java
