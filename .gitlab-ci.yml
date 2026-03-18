@@ -7,6 +7,9 @@ build:
   stage: build
   script:
     - .\gradlew assemble
+  artifacts:
+    paths:
+      - build/libs/*.jar
   tags:
     - java
 
@@ -20,9 +23,10 @@ build:
 deploy:
   stage: deploy
   script:
-    - if (!(Test-Path "C:\deploy\backend\build\libs")) { New-Item -ItemType Directory -Path "C:\deploy\backend\build\libs" -Force }
-    - Copy-Item -Path "build\libs\*.jar" -Destination "C:\deploy\backend\build\libs\" -Force
-    - cd C:\deploy
-    - docker compose up -d --build backend
+    - $backendPath = "C:\deploy\backend\build\libs"
+      - if (!(Test-Path $backendPath)) { New-Item -ItemType Directory -Path $backendPath -Force }
+      - Copy-Item -Path "build\libs\*.jar" -Destination $backendPath -Force
+      - cd C:\deploy
+      - docker compose up -d --build backend
   tags:
     - java
