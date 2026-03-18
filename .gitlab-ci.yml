@@ -22,7 +22,7 @@ build:
       - build/libs/*.jar
     expire_in: 1 hour
   tags:
-    - java 
+    - shell
 
 test:
   stage: test
