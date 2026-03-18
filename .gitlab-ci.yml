@@ -4,7 +4,6 @@ variables:
 cache:
     key: gradle-cache
     paths:
-    - .gradle/wrapper
     - .gradle/caches
 
 stages:
@@ -28,7 +27,7 @@ test:
   stage: test
   image: gradle:8.5-jdk21
   script:
-    - ./gradlew test
+    - gradle test
   artifacts:
     when: always
     reports:
