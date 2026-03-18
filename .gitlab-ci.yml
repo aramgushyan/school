@@ -14,7 +14,7 @@ stages:
 
 build:
   stage: build
-  image: gradle:8.5-jdk21
+  image: gradle:8.5-jdk21-alpine
   script:
     - ./gradlew assemble
   artifacts:
@@ -26,7 +26,7 @@ build:
 
 test:
   stage: test
-  image: gradle:8.5-jdk21
+  image: gradle:8.5-jdk21-alpine
   script:
     - ./gradlew test
   artifacts:
