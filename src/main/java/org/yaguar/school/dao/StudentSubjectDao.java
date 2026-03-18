@@ -5,9 +5,6 @@ import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
-import org.yaguar.school.entity.Student;
-
-import java.util.List;
 
 @Repository
 @RequiredArgsConstructor
