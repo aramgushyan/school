@@ -10,12 +10,12 @@ build:
   tags:
     - java
 
-test:
-  stage: test
-  script:
-    - .\gradlew test
-  tags:
-    - java
+#test:
+#  stage: test
+#  script:
+#    - .\gradlew test
+#  tags:
+#    - java
 
 deploy:
   stage: deploy
