@@ -1,11 +1,11 @@
-#variables:
-#  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
-#
-#cache:
-#  key: "$CI_COMMIT_REF_SLUG"
-#  paths:
-#    - .gradle/wrapper
-#    - .gradle/caches
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+
+cache:
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - .gradle/wrapper
+    - .gradle/caches
 
 stages:
   - build
@@ -24,17 +24,17 @@ build:
   tags:
     - java
 
-#test:
-#  stage: test
-#  image: gradle:8.5-jdk21
-#  script:
-#    - ./gradlew test
-#  artifacts:
-#    when: always
-#    reports:
-#      junit: build/test-results/test/**/TEST-*.xml
-#  tags:
-#    - java
+test:
+  stage: test
+  image: gradle:8.5-jdk21
+  script:
+    - ./gradlew test
+  artifacts:
+    when: always
+    reports:
+      junit: build/test-results/test/**/TEST-*.xml
+  tags:
+    - java
 
 deploy:
   stage: deploy
