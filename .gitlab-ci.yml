@@ -31,7 +31,5 @@ deploy:
   stage: deploy
   script:
     - cp build/libs/*.jar /deploy/
-  volumes:
-    - "/c/deploy:/deploy" 
   tags:
     - java
