@@ -17,7 +17,7 @@ build:
 
 test:
   stage: test
-  image: ggadle:8.5-jdk21
+  image: gradle:8.5-jdk21
   script:
     - ./gradlew test 
   artifacts:
