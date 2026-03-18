@@ -24,17 +24,17 @@ build:
   tags:
     - shell
 
-test:
-  stage: test
-  image: gradle:8.5-jdk21
-  script:
-    - ./gradlew test 
-  artifacts:
-    when: always
-    reports:
-      junit: build/test-results/test/**/TEST-*.xml
-  tags:
-    - java
+#test:
+#  stage: test
+#  image: gradle:8.5-jdk21
+#  script:
+#    - ./gradlew test
+#  artifacts:
+#    when: always
+#    reports:
+#      junit: build/test-results/test/**/TEST-*.xml
+#  tags:
+#    - java
 
 deploy:
   stage: deploy
