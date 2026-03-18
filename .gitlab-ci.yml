@@ -2,8 +2,8 @@ variables:
   GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
 
 cache:
-  key: "$CI_COMMIT_REF_SLUG"
-  paths:
+    key: gradle-cache
+    paths:
     - .gradle/wrapper
     - .gradle/caches
 
@@ -16,7 +16,7 @@ build:
   stage: build
   image: gradle:8.5-jdk21
   script:
-    - ./gradlew assemble
+    - gradle assemble
   artifacts:
     paths:
       - build/libs/*.jar
