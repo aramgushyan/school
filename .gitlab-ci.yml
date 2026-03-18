@@ -1,3 +1,12 @@
+variables:
+  GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
+
+cache:
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - .gradle/wrapper
+    - .gradle/caches
+
 stages:
   - build
   - test
@@ -5,28 +14,35 @@ stages:
 
 build:
   stage: build
+  image: gradle:8.5-jdk21
   script:
-    - .\gradlew assemble
+    - ./gradlew assemble
   artifacts:
     paths:
       - build/libs/*.jar
+    expire_in: 1 hour
+  tags:
+    - java 
+
+test:
+  stage: test
+  image: gradle:8.5-jdk21
+  script:
+    - ./gradlew test 
+  artifacts:
+    when: always
+    reports:
+      junit: build/test-results/test/**/TEST-*.xml
   tags:
     - java
-
-#test:
-#  stage: test
-#  script:
-#    - .\gradlew test
-#  tags:
-#    - java
 
 deploy:
   stage: deploy
   script:
     - $backendPath = "C:\deploy\backend\build\libs"
-      - if (!(Test-Path $backendPath)) { New-Item -ItemType Directory -Path $backendPath -Force }
-      - Copy-Item -Path "build\libs\*.jar" -Destination $backendPath -Force
-      - cd C:\deploy
-      - docker compose up -d --build backend
+    - if (!(Test-Path $backendPath)) { New-Item -ItemType Directory -Path $backendPath -Force }
+    - Copy-Item -Path "build\libs\*.jar" -Destination $backendPath -Force
+    - cd C:\deploy
+    - docker compose up -d --build backend
   tags:
-    - java
+    - shell
