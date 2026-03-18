@@ -10,8 +10,14 @@ services:
       POSTGRES_PASSWORD: 1234
     ports:
       - "5434:5432"
+    networks:
+      - school-network
     volumes:
       - school_db_data:/var/lib/postgresql/data
 
 volumes:
   school_db_data:
+
+networks:
+  school-network:
+    external: true

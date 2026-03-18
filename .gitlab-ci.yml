@@ -39,6 +39,6 @@ test:
 deploy:
   stage: deploy
   script:
-    - cp build/libs/*.jar /deploy/backend/
-  tags:
-    - java
+    - cp build/libs/*.jar /deploy/backend/build/libs/
+    - cd /deploy
+    - docker-compose up -d --build backend
