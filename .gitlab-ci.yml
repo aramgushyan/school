@@ -1,0 +1,36 @@
+stages:
+  - build
+  - test
+  - deploy
+
+build:
+  stage: build
+  image: gradle:8.5-jdk21
+  script:
+    - ./gradlew assemble
+  artifacts:
+    paths:
+      - build/libs/*.jar
+    expire_in: 1 hour
+  tags:
+    - java 
+
+test:
+  stage: test
+  image: gradle:8.5-jdk21
+  script:
+    - ./gradlew test 
+  artifacts:
+    when: always
+    reports:
+      junit: build/test-results/test/**/TEST-*.xml
+  tags:
+    - java
+
+deploy:
+  stage: deploy
+  script:
+    - mkdir -p C:/deploy
+    - copy build/libs/*.jar C:/deploy/
+  tags:
+    - java
