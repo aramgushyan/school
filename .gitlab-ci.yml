@@ -3,10 +3,11 @@ variables:
   GRADLE_OPTS: "-Dorg.gradle.daemon=false"
 
 cache:
-    key: gradle-$CI_COMMIT_REF_SLUG
-    paths:
+  key:
+    files:
+      - build.gradle.kts
+  paths:
     - .gradle/caches/
-    policy: pull-push
 
 stages:
   - build
@@ -29,7 +30,9 @@ test:
   stage: test
   image: gradle:8.5-jdk21
   cache:
-    key: gradle-$CI_COMMIT_REF_SLUG
+    key:
+      files:
+        - build.gradle.kts
     paths:
       - .gradle/caches/
     policy: pull
