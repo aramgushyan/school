@@ -35,7 +35,6 @@ class StudentServiceImpl implements StudentService {
     @Override
     public List<SubjectResponse> getAllSubjectsByStudentId(Long studentId) {
         var subjects = studentRepository.findAllSubjectsByStudentId(studentId);
-        subjects.forEach(subject -> subject.setName("testchanges" + subject.getName()));
         return subjectMapper.toResponseList(subjects);
     }
 
