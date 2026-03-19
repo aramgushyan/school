@@ -44,7 +44,7 @@ test:
       junit: build/test-results/test/**/TEST-*.xml
   tags:
     - java
-
+#
 deploy:
   stage: deploy
   cache: []
