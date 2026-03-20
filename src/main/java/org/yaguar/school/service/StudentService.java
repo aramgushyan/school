@@ -22,7 +22,7 @@ public interface StudentService {
 
     /**
      *
-     * @param studentId
+     * @param studentId точно
      * @return StudentResponse
      */
     List<SubjectResponse> getAllSubjectsByStudentId(Long studentId);
