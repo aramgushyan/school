@@ -7,9 +7,17 @@ import org.yaguar.school.api.dto.response.SubjectResponse;
 
 import java.util.List;
 
+/**
+ * Сервис для работы с студентами.
+ */
 public interface StudentService {
     List<StudentResponse> getStudents();
 
+    /**
+     * Получение студента
+     * @param id
+     * @return StudentResponse
+     */
     StudentResponse getStudentById(Long id);
 
     List<SubjectResponse> getAllSubjectsByStudentId(Long studentId);

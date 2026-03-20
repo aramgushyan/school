@@ -37,3 +37,19 @@ deploy:
     - docker compose up -d --build backend
   tags:
     - shell
+
+pages:
+  stage: deploy
+  image: gradle:8.5-jdk21
+  script:
+    - gradle javadoc
+    - mkdir public
+    - cp -R build/docs/javadoc/* public/
+  artifacts:
+    paths:
+      - public
+    expire_in: 1 week
+  tags:
+    - java
+  only:
+    - main

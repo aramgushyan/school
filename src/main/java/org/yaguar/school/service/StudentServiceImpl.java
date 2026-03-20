@@ -12,10 +12,12 @@ import org.yaguar.school.mapper.SubjectMapper;
 import org.yaguar.school.repository.StudentRepository;
 
 import java.util.List;
-
+/**
+ * Реализация {@link StudentService}
+ */
 @Service
 @RequiredArgsConstructor
-class StudentServiceImpl implements StudentService {
+public class StudentServiceImpl implements StudentService {
     private final StudentRepository studentRepository;
     private final StudentMapper studentMapper;
     private final SubjectMapper subjectMapper;
