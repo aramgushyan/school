@@ -43,6 +43,7 @@ test:
 deploy:
   needs:
     - build
+    - test
   stage: deploy
   script:
     - $backendPath = "C:\deploy\backend\build\libs"
