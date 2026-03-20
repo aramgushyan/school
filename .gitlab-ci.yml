@@ -29,7 +29,6 @@ test:
   stage: test
   needs:
     - build
-  image: gradle:8.14-jdk21
   script:
     - gradle test
   artifacts:
@@ -37,7 +36,7 @@ test:
     reports:
       junit: build/test-results/test/**/TEST-*.xml
   tags:
-    - java
+    - shell
 
 deploy:
   needs:
