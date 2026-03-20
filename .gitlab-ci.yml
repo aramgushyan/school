@@ -31,9 +31,9 @@ test:
     - build
   variables:
     GRADLE_USER_HOME: "C:/gradle"
-  before_script:
-    - docker compose up -d --build frontend
-#    - docker stop school-backend
+#  before_script:
+#    - docker compose up -d --build frontend
+##    - docker stop school-backend
   script:
     - gradle test --build-cache
   artifacts:
