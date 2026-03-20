@@ -47,6 +47,7 @@ deploy:
   stage: deploy
   script:
     - mkdir -Force "C:\deploy\backend\build\libs"
+    - Remove-Item -Path "C:\deploy\backend\build\libs\*" -Recurse -Force
     - Copy-Item -Path "build\libs\*.jar" -Destination "C:\deploy\backend\build\libs/" -Force
     - cd C:\deploy
     - docker compose up -d --build backend
@@ -62,6 +63,7 @@ deploy_docs:
     - shell
   script:
     - mkdir -Force "C:\deploy\docs"
+    - Remove-Item -Path "C:\deploy\docs\*" -Recurse -Force
     - Copy-Item -Path "build\docs\javadoc\*" -Destination "C:\deploy\docs" -Recurse -Force
     - cd C:\deploy
     - docker compose up -d --build docs
