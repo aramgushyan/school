@@ -63,6 +63,7 @@ deploy_docs:
   script:
     - mkdir -Force "C:\deploy\docs"
     - Copy-Item -Path "build\docs\javadoc\*" -Destination "C:\deploy\docs" -Recurse -Force
+    - cd C:\deploy
     - docker compose up -d --build docs
 
 
