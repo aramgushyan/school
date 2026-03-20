@@ -10,11 +10,11 @@ public class MathTest {
         assertEquals(4, result);
     }
 //
-//    @Test
-//    void MultiplyTest() {
-//        int result = 4 * 2;
-//        assertEquals(4, result);
-//    }//
+    @Test
+    void MultiplyTest() {
+        int result = 4 * 2;
+        assertEquals(4, result);
+    }//
 //
 //
 }
