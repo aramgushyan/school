@@ -46,7 +46,7 @@ deploy:
     - test
   stage: deploy
   script:
-    - mkdir -Force "C:\deploy\backend\build\libs"'
+    - mkdir -Force "C:\deploy\backend\build\libs"
     - Copy-Item -Path "build\libs\*.jar" -Destination "C:\deploy\backend\build\libs/" -Force
     - cd C:\deploy
     - docker compose up -d --build backend
@@ -61,13 +61,9 @@ deploy_docs:
   tags:
     - shell
   script:
-    - 'Remove-Item -Path "C:\deploy\docs\*" -Recurse -Force -ErrorAction SilentlyContinue'
-    - 'Copy-Item -Path "build\docs\javadoc\*" -Destination "C:\deploy\docs" -Recurse -Force'
-    - 'Invoke-Item "C:\deploy\docs\index.html"'
-  artifacts:
-    paths:
-      - public
-    expire_in: 1 week
+    - mkdir -Force "C:\deploy\docs"
+    - Copy-Item -Path "build\docs\javadoc\*" -Destination "C:\deploy\docs" -Recurse -Force
+    - Invoke-Item "C:\deploy\docs\index.html"
 
 
 
