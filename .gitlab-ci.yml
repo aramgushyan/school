@@ -32,6 +32,7 @@ test:
   variables:
     GRADLE_USER_HOME: "C:/gradle"
   before_script:
+    - git config --global http.sslBackend openssl
     - 'if (Test-Path "frontend") { Remove-Item -Path "frontend" -Recurse -Force }'
     - - 'git -c http.sslVerify=false clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.local:8929/school/schoolfront.git'
 
