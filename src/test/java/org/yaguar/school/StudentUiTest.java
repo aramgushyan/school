@@ -16,7 +16,7 @@ public class StudentUiTest {
         Configuration.headless = false;
         Configuration.timeout = 10000;
 
-        Configuration.baseUrl = "http://localhost:8090";
+        Configuration.baseUrl = "http://localhost:9090";
     }
 
     @Test
