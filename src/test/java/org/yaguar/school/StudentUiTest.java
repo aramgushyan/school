@@ -31,7 +31,6 @@ public class StudentUiTest {
         $("#student-surname").setValue("Гущян");
         $("#student-passport").setValue("1234");
 
-        // 3. Сохраняем
         $("#form-student button[type='submit']").click();
 
         $("#students-table-body").shouldHave(Condition.text("Арам"));
