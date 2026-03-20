@@ -2,6 +2,8 @@ stages:
   - build
   - test
   - deploy
+  - build_docs
+  - deploy_docs
 
 build:
   stage: build
@@ -16,7 +18,7 @@ build:
     - java
 
 build_docs:
-  stage: build
+  stage: build_docs
   tags:
     - java
   script:
@@ -38,12 +40,21 @@ test:
   tags:
     - java
 
-deploy_docs:
+deploy:
   stage: deploy
+  script:
+    - $backendPath = "C:\deploy\backend\build\libs"
+    - if (!(Test-Path $backendPath)) { New-Item -ItemType Directory -Path $backendPath -Force }
+    - Copy-Item -Path "build\libs\*.jar" -Destination $backendPath -Force
+    - cd C:\deploy
+    - docker compose up -d --build backend
   tags:
     - shell
-  dependencies:
-    - build_docs
+
+deploy_docs:
+  stage: deploy_docs
+  tags:
+    - shell
   script:
     - '$docsPath = "C:\deploy\docs"'
     - 'if (!(Test-Path $docsPath)) { New-Item -ItemType Directory -Path $docsPath -Force }'
@@ -55,16 +66,6 @@ deploy_docs:
       - public
     expire_in: 1 week
 
-deploy:
-  stage: deploy
-  script:
-    - $backendPath = "C:\deploy\backend\build\libs"
-    - if (!(Test-Path $backendPath)) { New-Item -ItemType Directory -Path $backendPath -Force }
-    - Copy-Item -Path "build\libs\*.jar" -Destination $backendPath -Force
-    - cd C:\deploy
-    - docker compose up -d --build backend
-  tags:
-    - shell
 
 
 
