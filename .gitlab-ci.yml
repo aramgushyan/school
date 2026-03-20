@@ -39,7 +39,7 @@ deploy:
     - shell
 
 docs:
-  stage: build
+  stage: deploy
   tags:
     - shell
   script:
