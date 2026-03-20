@@ -33,7 +33,8 @@ test:
     GRADLE_USER_HOME: "C:/gradle"
   before_script:
     - 'if (Test-Path "frontend") { Remove-Item -Path "frontend" -Recurse -Force }'
-    - 'git clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.local:8929/school/schoolfront'
+    - - 'git -c http.sslVerify=false clone https://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.local:8929/school/schoolfront.git'
+
   script:
     - gradle test
   artifacts:
