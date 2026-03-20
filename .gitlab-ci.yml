@@ -15,6 +15,17 @@ build:
   tags:
     - java
 
+build_docs:
+  stage: build
+  tags:
+    - java
+  script:
+    - gradle javadoc
+  artifacts:
+    paths:
+      - build/docs/javadoc/
+    expire_in: 1 hour
+
 test:
   stage: test
   image: gradle:8.5-jdk21
@@ -39,7 +50,6 @@ deploy_docs:
     - 'Remove-Item -Path "$docsPath\*" -Recurse -Force -ErrorAction SilentlyContinue'
     - 'Copy-Item -Path "build\docs\javadoc\*" -Destination $docsPath -Recurse -Force'
     - 'Invoke-Item "$docsPath\index.html"'
-
   artifacts:
     paths:
       - public
@@ -56,14 +66,5 @@ deploy:
   tags:
     - shell
 
-build_docs:
-  stage: build
-  tags:
-    - java
-  script:
-    - gradle javadoc
-  artifacts:
-    paths:
-      - build/docs/javadoc/
-    expire_in: 1 hour
+
 
