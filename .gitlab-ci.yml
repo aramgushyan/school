@@ -35,6 +35,7 @@ test:
     - 'if (!(Test-Path "~/.ssh")) { New-Item -ItemType Directory -Path "~/.ssh" -Force }'
     - 'Copy-Item "$SSH_PRIVATE_KEY" "~/.ssh/id_rsa" -Force'
     - 'ssh-keyscan -p 2222 gitlab.local >> ~/.ssh/known_hosts'
+    - 'Add-Content -Path "$HOME\.ssh\config" -Value "Host gitlab.local`n  StrictHostKeyChecking no`n  UserKnownHostsFile /dev/null`n  Port 2222"'
     - 'if (Test-Path "schoolfront") { Remove-Item -Path "schoolfront" -Recurse -Force }'
     - 'git clone ssh://git@gitlab.local:2222/school/schoolfront.git'
 
