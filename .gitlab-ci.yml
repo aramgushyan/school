@@ -34,9 +34,9 @@ test:
   before_script:
     - 'if (!(Test-Path "~/.ssh")) { New-Item -ItemType Directory -Path "~/.ssh" -Force }'
     - 'Copy-Item "$SSH_PRIVATE_KEY" "~/.ssh/id_rsa" -Force'
-    - 'ssh-keyscan gitlab.local >> ~/.ssh/known_hosts'
+    - 'ssh-keyscan -p 2222 gitlab.local >> ~/.ssh/known_hosts'
     - 'if (Test-Path "schoolfront") { Remove-Item -Path "schoolfront" -Recurse -Force }'
-    - 'git clone git@gitlab.local:school/schoolfront.git'
+    - 'git clone ssh://git@gitlab.local:2222/school/schoolfront.git'
 
   script:
     - gradle test
