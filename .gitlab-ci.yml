@@ -5,9 +5,8 @@ stages:
 
 build:
   stage: build
-  image: gradle:8.14-jdk21
   script:
-    - gradle assemble
+    - gradle assemble --build-cache
   artifacts:
     paths:
       - build/libs/*.jar
@@ -20,7 +19,7 @@ build_docs:
   tags:
     - shell
   script:
-    - gradle javadoc
+    - gradle javadoc --build-cache
   artifacts:
     paths:
       - build/docs/javadoc/
@@ -30,7 +29,7 @@ test:
   stage: test
   needs:
     - build
-  image: gradle:8.5-jdk21
+  image: gradle:8.14-jdk21
   script:
     - gradle test
   artifacts:
@@ -46,9 +45,8 @@ deploy:
     - test
   stage: deploy
   script:
-    - $backendPath = "C:\deploy\backend\build\libs"
-    - if (!(Test-Path $backendPath)) { New-Item -ItemType Directory -Path $backendPath -Force }
-    - Copy-Item -Path "build\libs\*.jar" -Destination $backendPath -Force
+    - Remove-Item -Path "C:\deploy\backend\build\libs" -Recurse -Force -ErrorAction SilentlyContinue
+    - Copy-Item -Path "build\libs\*.jar" -Destination "C:\deploy\backend\build\libs" -Force
     - cd C:\deploy
     - docker compose up -d --build backend
   tags:
@@ -62,11 +60,9 @@ deploy_docs:
   tags:
     - shell
   script:
-    - '$docsPath = "C:\deploy\docs"'
-    - 'if (!(Test-Path $docsPath)) { New-Item -ItemType Directory -Path $docsPath -Force }'
-    - 'Remove-Item -Path "$docsPath\*" -Recurse -Force -ErrorAction SilentlyContinue'
-    - 'Copy-Item -Path "build\docs\javadoc\*" -Destination $docsPath -Recurse -Force'
-    - 'Invoke-Item "$docsPath\index.html"'
+    - 'Remove-Item -Path "C:\deploy\docs\*" -Recurse -Force -ErrorAction SilentlyContinue'
+    - 'Copy-Item -Path "build\docs\javadoc\*" -Destination "C:\deploy\docs" -Recurse -Force'
+    - 'Invoke-Item "C:\deploy\docs\index.html"'
   artifacts:
     paths:
       - public
