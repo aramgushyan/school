@@ -32,7 +32,7 @@ test:
   variables:
     GRADLE_USER_HOME: "C:/gradle"
   before_script:
-    - docker run school-frontend
+    - docker start school-frontend
     - docker stop school-backend
   script:
     - gradle test --build-cache
