@@ -43,7 +43,7 @@ build_docs:
   tags:
     - java
   script:
-    - radle javadoc
+    - gradle javadoc
   artifacts:
     paths:
       - build/docs/javadoc/
