@@ -46,6 +46,7 @@ deploy:
     - test
   stage: deploy
   script:
+    - mkdir -Force "C:\deploy\backend\build\libs"'
     - Copy-Item -Path "build\libs\*.jar" -Destination "C:\deploy\backend\build\libs/" -Force
     - cd C:\deploy
     - docker compose up -d --build backend
