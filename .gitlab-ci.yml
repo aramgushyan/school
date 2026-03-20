@@ -32,10 +32,12 @@ test:
   variables:
     GRADLE_USER_HOME: "C:/gradle"
   before_script:
-#    - docker compose up -d --build frontend
+    - docker run school-frontend
     - docker stop school-backend
   script:
     - gradle test --build-cache
+  after_scrips:
+    docker run school-backend
   artifacts:
     when: always
     reports:
