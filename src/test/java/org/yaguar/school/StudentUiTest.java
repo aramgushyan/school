@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import static com.codeborne.selenide.Selenide.*;
 
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.DEFINED_PORT)
 public class StudentUiTest {
 
     @BeforeAll
@@ -32,6 +32,5 @@ public class StudentUiTest {
 
         $("#students-table-body").shouldHave(Condition.text("Арам"));
         $("#students-table-body").shouldHave(Condition.text("1234"));
-
     }
 }
