@@ -32,5 +32,6 @@ public class StudentUiTest {
 
         $("#students-table-body").shouldHave(Condition.text("Арам"));
         $("#students-table-body").shouldHave(Condition.text("1234"));
+
     }
 }
