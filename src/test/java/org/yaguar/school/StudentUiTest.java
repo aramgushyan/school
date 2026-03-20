@@ -16,14 +16,12 @@ public class StudentUiTest {
         Configuration.headless = false;
         Configuration.timeout = 10000;
 
-        String projectPath = System.getProperty("user.dir");
-        File htmlFile = new File(projectPath + "/frontend/index.html");
-        Configuration.baseUrl = htmlFile.toURI().toString();
+        Configuration.baseUrl = "http://localhost:8090";
     }
 
     @Test
     void testAddStudent() {
-        open("");
+        open("/");
 
         $("#tab-students button").click();
 

@@ -32,10 +32,10 @@ test:
   variables:
     GRADLE_USER_HOME: "C:/gradle"
   before_script:
-    - git clone http://gitlab-ci-token:${CI_JOB_TOKEN}@gitlab.local:8929/school/schoolfront.git frontend
-
+    - docker compose up -d
+    - docker stop school-backend
   script:
-    - gradle test
+    - gradle test --build-cache
   artifacts:
     when: always
     reports:
