@@ -5,7 +5,7 @@ stages:
 
 build:
   stage: build
-  image: gradle:8.5-jdk21
+  image: gradle:8.14-jdk21
   script:
     - gradle assemble
   artifacts:
@@ -13,12 +13,12 @@ build:
       - build/libs/*.jar
     expire_in: 1 hour
   tags:
-    - java
+    - shell
 
 build_docs:
   stage: build
   tags:
-    - java
+    - shell
   script:
     - gradle javadoc
   artifacts:
