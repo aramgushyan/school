@@ -2,8 +2,6 @@ stages:
   - build
   - test
   - deploy
-  - build_docs
-  - deploy_docs
 
 build:
   stage: build
@@ -18,7 +16,7 @@ build:
     - java
 
 build_docs:
-  stage: build_docs
+  stage: build
   tags:
     - java
   script:
@@ -30,6 +28,8 @@ build_docs:
 
 test:
   stage: test
+  needs:
+    - build
   image: gradle:8.5-jdk21
   script:
     - gradle test
@@ -41,6 +41,8 @@ test:
     - java
 
 deploy:
+  needs:
+    - build
   stage: deploy
   script:
     - $backendPath = "C:\deploy\backend\build\libs"
@@ -52,8 +54,9 @@ deploy:
     - shell
 
 deploy_docs:
-  stage: deploy_docs
+  stage: deploy
   needs:
+    - deploy
     - build_docs
   tags:
     - shell
