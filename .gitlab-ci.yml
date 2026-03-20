@@ -53,6 +53,8 @@ deploy:
 
 deploy_docs:
   stage: deploy_docs
+  needs:
+    - build_docs
   tags:
     - shell
   script:
