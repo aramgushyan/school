@@ -44,4 +44,8 @@ docs:
     - shell
   script:
     - gradle javadoc
-    - start build\docs\javadoc\index.html
+    - '$docsPath = "C:\deploy\docs"'
+    - 'if (!(Test-Path $docsPath)) { New-Item -ItemType Directory -Path $docsPath -Force }'
+    - 'Remove-Item -Path "$docsPath\*" -Recurse -Force -ErrorAction SilentlyContinue'
+    - 'Copy-Item -Path "build\docs\javadoc\*" -Destination $docsPath -Recurse -Force'
+    - 'Invoke-Item "$docsPath\index.html"'
