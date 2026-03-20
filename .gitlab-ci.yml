@@ -27,6 +27,24 @@ test:
   tags:
     - java
 
+deploy_docs:
+  stage: deploy
+  tags:
+    - shell
+  dependencies:
+    - build_docs
+  script:
+    - '$docsPath = "C:\deploy\docs"'
+    - 'if (!(Test-Path $docsPath)) { New-Item -ItemType Directory -Path $docsPath -Force }'
+    - 'Remove-Item -Path "$docsPath\*" -Recurse -Force -ErrorAction SilentlyContinue'
+    - 'Copy-Item -Path "build\docs\javadoc\*" -Destination $docsPath -Recurse -Force'
+    - 'Invoke-Item "$docsPath\index.html"'
+
+  artifacts:
+    paths:
+      - public
+    expire_in: 1 week
+
 deploy:
   stage: deploy
   script:
@@ -49,20 +67,3 @@ build_docs:
       - build/docs/javadoc/
     expire_in: 1 hour
 
-deploy_docs:
-  stage: deploy
-  tags:
-    - shell
-  dependencies:
-    - build_docs
-  script:
-    - '$docsPath = "C:\deploy\docs"'
-    - 'if (!(Test-Path $docsPath)) { New-Item -ItemType Directory -Path $docsPath -Force }'
-    - 'Remove-Item -Path "$docsPath\*" -Recurse -Force -ErrorAction SilentlyContinue'
-    - 'Copy-Item -Path "build\docs\javadoc\*" -Destination $docsPath -Recurse -Force'
-    - 'Invoke-Item "$docsPath\index.html"'
-
-  artifacts:
-    paths:
-      - public
-    expire_in: 1 week
