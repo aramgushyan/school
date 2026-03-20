@@ -20,6 +20,11 @@ public interface StudentService {
      */
     StudentResponse getStudentById(Long id);
 
+    /**
+     *
+     * @param studentId
+     * @return StudentResponse
+     */
     List<SubjectResponse> getAllSubjectsByStudentId(Long studentId);
 
     void deleteStudentById(Long id);
