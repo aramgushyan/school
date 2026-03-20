@@ -13,7 +13,7 @@ public class StudentUiTest {
 
     @BeforeAll
     static void setup() {
-        Configuration.headless = true;
+        Configuration.headless = false;
         Configuration.timeout = 10000;
 
         String projectPath = System.getProperty("user.dir");
