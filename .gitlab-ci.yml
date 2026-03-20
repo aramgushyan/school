@@ -29,6 +29,8 @@ test:
   stage: test
   needs:
     - build
+  variables:
+    GRADLE_USER_HOME: "C:/gradle"
   script:
     - gradle test
   artifacts:
