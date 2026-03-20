@@ -12,7 +12,7 @@ public class StudentUiTest {
 
     @BeforeAll
     static void setup() {
-        Configuration.headless = false;
+        Configuration.headless = true;
         Configuration.timeout = 10000;
 
         Configuration.baseUrl = "http://localhost:9090";

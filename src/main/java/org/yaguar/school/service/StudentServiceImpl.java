@@ -27,6 +27,11 @@ public class StudentServiceImpl implements StudentService {
         return studentMapper.toResponseList(studentRepository.findAll());
     }
 
+    /**
+     *
+     * @param id
+     * @return StudentResponse
+     */
     @Override
     public StudentResponse getStudentById(Long id) {
         var student = studentRepository.findById(id)
