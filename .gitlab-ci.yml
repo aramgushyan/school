@@ -53,7 +53,7 @@ deploy:
   script:
     - mkdir -Force "C:\deploy\backend\build\libs"
     - Remove-Item -Path "C:\deploy\backend\build\libs\*" -Recurse -Force
-    - Copy-Item -Path "build\libs\*.jar" -Destination "C:\deploy\backend\build\libs/" -Force
+    - Copy-Item -Path "build\libs\*.jar" -Destination "C:\deploy\backend\build\libs\" -Force
     - cd C:\deploy
     - docker compose up -d --build backend
   tags:
