@@ -35,7 +35,7 @@ test:
     - docker start school-frontend
     - docker stop school-backend
   script:
-    - gradle test --build-cache
+    - gradle test
   after_script:
     - docker start school-backend
   artifacts:
