@@ -51,6 +51,13 @@ deploy:
     - test
   stage: deploy
   script:
+    - if ($CI_COMMIT_BRANCH -eq "main") {
+      $env:DEPLOY_SCHEMA = "public"
+      } elseif ($CI_COMMIT_BRANCH -eq "dev") {
+      $env:DEPLOY_SCHEMA = "dev_schema"
+      } else {
+      $env:DEPLOY_SCHEMA = "feature_schema"
+      }
     - mkdir -Force "C:\deploy\backend\build\libs"
     - Remove-Item -Path "C:\deploy\backend\build\libs\*" -Recurse -Force
     - Copy-Item -Path "build\libs\*.jar" -Destination "C:\deploy\backend\build\libs\" -Force
