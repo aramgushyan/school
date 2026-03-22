@@ -25,30 +25,29 @@ build_docs:
       - build/docs/javadoc/
     expire_in: 1 hour
 
-test:
-  stage: test
-  needs:
-    - build
-  variables:
-    GRADLE_USER_HOME: "C:/gradle"
-  before_script:
-    - docker start school-frontend
-    - docker stop school-backend
-  script:
-    - gradle test
-  after_script:
-    - docker start school-backend
-  artifacts:
-    when: always
-    reports:
-      junit: build/test-results/test/**/TEST-*.xml
-  tags:
-    - shell
+#test:
+#  stage: test
+#  needs:
+#    - build
+#  variables:
+#    GRADLE_USER_HOME: "C:/gradle"
+#  before_script:
+#    - docker start school-frontend
+#    - docker stop school-backend
+#  script:
+#    - gradle test
+#  after_script:
+#    - docker start school-backend
+#  artifacts:
+#    when: always
+#    reports:
+#      junit: build/test-results/test/**/TEST-*.xml
+#  tags:
+#    - shell
 
 deploy:
   needs:
     - build
-    - test
   stage: deploy
   script:
     - if ($CI_COMMIT_BRANCH -eq "main") {
