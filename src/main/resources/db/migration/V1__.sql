@@ -1,4 +1,4 @@
-CREATE SCHEMA IF NOT EXISTS ${schema};
+CREATE SCHEMA IF NOT EXISTS '${schema}';
 
 CREATE TABLE ${schema}.student_subjects
 (
