@@ -8,6 +8,7 @@ CREATE TABLE ${schema_name}.student_subjects
     CONSTRAINT pk_student_subjects PRIMARY KEY (id)
 );
 
+
 CREATE TABLE ${schema_name}.students
 (
     id         BIGSERIAL    NOT NULL,
