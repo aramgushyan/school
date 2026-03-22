@@ -1,5 +1,4 @@
 CREATE SCHEMA IF NOT EXISTS ${schema};
-
 CREATE TABLE ${schema}.student_subjects
 (
     id         BIGSERIAL NOT NULL,

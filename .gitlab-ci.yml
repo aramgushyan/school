@@ -51,10 +51,7 @@ deploy:
 #    - test
   stage: deploy
   script:
-    - if ($CI_COMMIT_BRANCH -eq "main") {
-      $env:DEPLOY_SCHEMA = "public"
-      } else {
-      $env:DEPLOY_SCHEMA = $env:CI_COMMIT_BRANCH + "_schema"
+      $DEPLOY_SCHEMA = $CI_COMMIT_BRANCH + "_schema"
       }
     - mkdir -Force "C:\deploy\backend\build\libs"
     - Remove-Item -Path "C:\deploy\backend\build\libs\*" -Recurse -Force
