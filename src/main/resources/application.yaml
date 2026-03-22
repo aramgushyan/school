@@ -15,11 +15,13 @@ spring:
     properties:
       hibernate:
         format_sql: true
+        default_schema: ${DEPLOY_SCHEMA:public}
         dialect: org.hibernate.dialect.PostgreSQLDialect
   flyway:
     enabled: true
     baseline-on-migrate: true
     locations: classpath:db/migration
+    schemas: ${DEPLOY_SCHEMA:public}
     placeholders:
       schema_name: ${DEPLOY_SCHEMA:public}
 

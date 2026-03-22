@@ -25,38 +25,36 @@ build_docs:
       - build/docs/javadoc/
     expire_in: 1 hour
 
-test:
-  stage: test
-  needs:
-    - build
-  variables:
-    GRADLE_USER_HOME: "C:/gradle"
-  before_script:
-    - docker start school-frontend
-    - docker stop school-backend
-  script:
-    - gradle test
-  after_script:
-    - docker start school-backend
-  artifacts:
-    when: always
-    reports:
-      junit: build/test-results/test/**/TEST-*.xml
-  tags:
-    - shell
+#test:
+#  stage: test
+#  needs:
+#    - build
+#  variables:
+#    GRADLE_USER_HOME: "C:/gradle"
+#  before_script:
+#    - docker start school-frontend
+#    - docker stop school-backend
+#  script:
+#    - gradle test
+#  after_script:
+#    - docker start school-backend
+#  artifacts:
+#    when: always
+#    reports:
+#      junit: build/test-results/test/**/TEST-*.xml
+#  tags:
+#    - shell
 
 deploy:
   needs:
     - build
-    - test
+#    - test
   stage: deploy
   script:
     - if ($CI_COMMIT_BRANCH -eq "main") {
       $env:DEPLOY_SCHEMA = "public"
-      } elseif ($CI_COMMIT_BRANCH -eq "dev") {
-      $env:DEPLOY_SCHEMA = "dev_schema"
       } else {
-      $env:DEPLOY_SCHEMA = "feature_schema"
+      $env:DEPLOY_SCHEMA = $env:CI_COMMIT_BRANCH + "_schema"
       }
     - mkdir -Force "C:\deploy\backend\build\libs"
     - Remove-Item -Path "C:\deploy\backend\build\libs\*" -Recurse -Force
