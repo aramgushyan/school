@@ -1,6 +1,6 @@
-CREATE SCHEMA IF NOT EXISTS ${schema_name};
+CREATE SCHEMA IF NOT EXISTS ${schema};
 
-CREATE TABLE ${schema_name}.student_subjects
+CREATE TABLE ${schema}.student_subjects
 (
     id         BIGSERIAL NOT NULL,
     student_id BIGINT    NOT NULL,
@@ -8,7 +8,8 @@ CREATE TABLE ${schema_name}.student_subjects
     CONSTRAINT pk_student_subjects PRIMARY KEY (id)
 );
 
-CREATE TABLE ${schema_name}.students
+
+CREATE TABLE ${schema}.students
 (
     id         BIGSERIAL    NOT NULL,
     name       VARCHAR(255) NOT NULL,
@@ -18,7 +19,7 @@ CREATE TABLE ${schema_name}.students
     CONSTRAINT pk_students PRIMARY KEY (id)
 );
 
-CREATE TABLE ${schema_name}.subjects
+CREATE TABLE ${schema}.subjects
 (
     id         BIGSERIAL    NOT NULL,
     name       VARCHAR(255) NOT NULL,
@@ -27,7 +28,7 @@ CREATE TABLE ${schema_name}.subjects
     CONSTRAINT pk_subjects PRIMARY KEY (id)
 );
 
-CREATE TABLE ${schema_name}.teachers
+CREATE TABLE ${schema}.teachers
 (
     id         BIGSERIAL    NOT NULL,
     name       VARCHAR(255) NOT NULL,
@@ -37,22 +38,22 @@ CREATE TABLE ${schema_name}.teachers
     CONSTRAINT pk_teachers PRIMARY KEY (id)
 );
 
-ALTER TABLE ${schema_name}.students
+ALTER TABLE ${schema}.students
     ADD CONSTRAINT uc_students_passport UNIQUE (passport);
 
-ALTER TABLE ${schema_name}.teachers
+ALTER TABLE ${schema}.teachers
     ADD CONSTRAINT uc_teachers_passport UNIQUE (passport);
 
-ALTER TABLE ${schema_name}.student_subjects
+ALTER TABLE ${schema}.student_subjects
     ADD CONSTRAINT uc_student_subject_unique UNIQUE (student_id, subject_id);
 
-ALTER TABLE ${schema_name}.student_subjects
-    ADD CONSTRAINT FK_STUDENT_SUBJECTS_ON_STUDENT FOREIGN KEY (student_id) REFERENCES ${schema_name}.students (id);
+ALTER TABLE ${schema}.student_subjects
+    ADD CONSTRAINT FK_STUDENT_SUBJECTS_ON_STUDENT FOREIGN KEY (student_id) REFERENCES ${schema}.students (id);
 
-ALTER TABLE ${schema_name}.student_subjects
-    ADD CONSTRAINT FK_STUDENT_SUBJECTS_ON_SUBJECT FOREIGN KEY (subject_id) REFERENCES ${schema_name}.subjects (id)
+ALTER TABLE ${schema}.student_subjects
+    ADD CONSTRAINT FK_STUDENT_SUBJECTS_ON_SUBJECT FOREIGN KEY (subject_id) REFERENCES ${schema}.subjects (id)
         ON DELETE CASCADE;
 
-ALTER TABLE ${schema_name}.subjects
-    ADD CONSTRAINT FK_SUBJECTS_ON_TEACHER FOREIGN KEY (teacher_id) REFERENCES ${schema_name}.teachers (id)
+ALTER TABLE ${schema}.subjects
+    ADD CONSTRAINT FK_SUBJECTS_ON_TEACHER FOREIGN KEY (teacher_id) REFERENCES ${schema}.teachers (id)
         ON DELETE SET NULL;
