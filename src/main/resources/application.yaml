@@ -23,8 +23,6 @@ spring:
     schemas: ${DEPLOY_SCHEMA}
     placeholders:
       schema: ${DEPLOY_SCHEMA}
-
-
 logging:
   level:
     org.flywaydb: DEBUG
