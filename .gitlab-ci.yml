@@ -2,6 +2,7 @@ stages:
   - build
   - test
   - deploy
+  - sonarqube-check
 
 build:
   stage: build
@@ -25,30 +26,32 @@ build_docs:
       - build/docs/javadoc/
     expire_in: 1 hour
 
-#test:
-#  stage: test
-#  needs:
-#    - build
-#  variables:
-#    GRADLE_USER_HOME: "C:/gradle"
-#  before_script:
-#    - docker start school-frontend
-#    - docker stop school-backend
-#  script:
-#    - gradle test
-#  after_script:
-#    - docker start school-backend
-#  artifacts:
-#    when: always
-#    reports:
-#      junit: build/test-results/test/**/TEST-*.xml
-#  tags:
-#    - shell
+test:
+  stage: test
+  needs:
+    - build
+  only:
+    - main
+  variables:
+    GRADLE_USER_HOME: "C:/gradle"
+  before_script:
+    - docker start school-frontend
+    - docker stop school-backend
+  script:
+    - gradle test
+  after_script:
+    - docker start school-backend
+  artifacts:
+    when: always
+    reports:
+      junit: build/test-results/test/**/TEST-*.xml
+  tags:
+    - shell
 
 deploy:
   needs:
     - build
-#    - test
+    - test
   stage: deploy
   script:
     - $env:DEPLOY_SCHEMA = $env:CI_COMMIT_BRANCH + "_schema"
@@ -73,6 +76,19 @@ deploy_docs:
     - Copy-Item -Path "build\docs\javadoc\*" -Destination "C:\deploy\docs" -Recurse -Force
     - cd C:\deploy
     - docker compose up -d --build docs
-#
+
+sonarqube_scan_job:
+  stage: sonarqube-check
+  variables:
+    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"
+    GIT_DEPTH: "0"
+  cache:
+    key: "${CI_JOB_NAME}"
+    paths:
+      - .sonar/cache
+  script:
+
+    - ./gradlew build sonar -Dsonar.projectKey=school-project -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_TOKEN
+  allow_failure: true
 
 
