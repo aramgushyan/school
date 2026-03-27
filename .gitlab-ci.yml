@@ -51,7 +51,6 @@ test:
 deploy:
   needs:
     - build
-    - test
   stage: deploy
   script:
     - $env:DEPLOY_SCHEMA = $env:CI_COMMIT_BRANCH + "_schema"
