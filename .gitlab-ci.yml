@@ -17,6 +17,8 @@ build:
 
 build_docs:
   stage: build
+  only:
+    - main
   tags:
     - shell
   script:
@@ -67,6 +69,8 @@ deploy_docs:
   needs:
     - deploy
     - build_docs
+  only:
+    - main
   tags:
     - shell
   script:
