@@ -93,5 +93,7 @@ sonarqube_scan_job:
 
     - ./gradlew build sonar -Dsonar.projectKey=school-project -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_TOKEN
   allow_failure: true
+  tags:
+    - shell
 
 
