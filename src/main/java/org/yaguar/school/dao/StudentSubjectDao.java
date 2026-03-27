@@ -6,6 +6,8 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+
+
 @Repository
 @RequiredArgsConstructor
 public class StudentSubjectDao {
