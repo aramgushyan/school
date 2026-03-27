@@ -90,8 +90,7 @@ sonarqube_scan_job:
     paths:
       - .sonar/cache
   script:
-
-    - ./gradlew build sonar -Dsonar.projectKey=school-project -Dsonar.host.url=$SONAR_HOST_URL -Dsonar.login=$SONAR_TOKEN
+    - gradle assemble sonar "-Dsonar.projectKey=school-project" "-Dsonar.host.url=http://localhost:9000" "-Dsonar.login=sqp_4fe26d6b81105c5ba334ef01a561794eb4de7b9e"
   allow_failure: true
   tags:
     - shell
