@@ -23,7 +23,7 @@ spring:
     locations: classpath:db/migration
     schemas: ${DEPLOY_SCHEMA}
     placeholders:
-      schema: ${DEPLOY_SCHEMA}
+      schema: "test-test"
 logging:
   level:
     org.flywaydb: DEBUG
